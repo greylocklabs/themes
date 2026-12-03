@@ -1,5 +1,6 @@
-# Callie Light: the default theme's pinks, stickers and type on warm, light
-# backgrounds. Anything not set here comes from callie.toml.
+# callie light
+#
+# everything else comes from callie.toml
 
 [theme]
 name = "Callie Light"
@@ -20,7 +21,6 @@ danger = "#c93c45"
 edge = "#dcc8d3"
 accent-edge = "#a83a6d"
 
-# Stickers keep their pastel fill, with ink and edge tuned for a light page.
 [calendar]
 lightness = 0.88
 chroma = 0.07
@@ -35,8 +35,7 @@ opacity = 0.18
 blur = 30
 offset = 10
 
-# ANSI colors at OKLCH lightness 0.53 and chroma 0.10, with bright a step darker
-# for emphasis, and text a step softer than the app's.
+# ansi colors
 [terminal]
 foreground = "#55414e"
 black = "#2b1a26"

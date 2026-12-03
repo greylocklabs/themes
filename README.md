@@ -1,18 +1,20 @@
-# Callie themes
+# Themes
 
-The colors of [Callie](https://callieapp.org) and the other [Greylock Labs](https://greylocklabs.org)
-apps, for your terminal, editor and projects: a dark **Callie** and a light **Callie Light**.
+> The brand colors of Greylock Labs, inspired by our first app, [Callie](https://callieapp.org).
+> Features themes for a variety of apps and developer tools.
+
+---
 
 ![Callie](ports/previews/callie.svg)
 ![Callie Light](ports/previews/callie-light.svg)
 
 ## Install
 
-Each port has a file per variant under `ports/`.
+Ports of the Callie themes for every app are in the `ports/` directory. We're also
+featured in the [iTerm2-Color-Schemes](<>) repo! This allows for automatic support in
+a variety of apps that reference the themes in that project.
 
-Both are also in [iTerm2-Color-Schemes](https://github.com/mbadolato/iTerm2-Color-Schemes), for
-iTerm2 and the many terminals it has files for. Ghostty and WezTerm bundle that collection, so once
-their bundled copy has Callie, setting the theme is enough, with nothing to copy.
+### Use in apps, editors, and other tools
 
 - **kitty:** copy `ports/kitty/callie.conf` and `callie-light.conf` to `~/.config/kitty/`, and add
   `include callie.conf` to `kitty.conf`. To follow the desktop's light or dark setting, copy them
@@ -26,12 +28,8 @@ their bundled copy has Callie, setting the theme is enough, with nothing to copy
 - **foot:** add `include=/path/to/ports/foot/callie.ini` to `foot.ini`.
 - **WezTerm:** copy `ports/wezterm/*.toml` to `~/.config/wezterm/colors/`, and set
   `config.color_scheme = "Callie"`.
-
 - **Gogh, and anything that reads iTerm2-Color-Schemes' YAML:** `ports/gogh/Callie.yml` and
   `Callie Light.yml`.
-
-### Editors and apps
-
 - **Neovim:** install this repository as a plugin, for example with lazy.nvim:
   `{ "greylocklabs/themes", name = "callie", priority = 1000, config = function() vim.cmd.colorscheme("callie") end }`.
   `callie` follows `background`, so `:set background=light` switches to Callie Light; `callie-light`
@@ -40,7 +38,7 @@ their bundled copy has Callie, setting the theme is enough, with nothing to copy
 - **Emacs 29+:** install `ports/emacs/` as a package, for example with straight.el, naming the
   clone so it does not collide with doom-themes' `themes`:
   `(straight-use-package '(callie-theme :host github :repo "greylocklabs/themes"
-  :local-repo "greylocklabs-themes" :files ("ports/emacs/*.el")))`,
+:local-repo "greylocklabs-themes" :files ("ports/emacs/*.el")))`,
   or copy `ports/emacs/*.el` to `custom-theme-directory`. Then `(load-theme 'callie t)`, or
   `callie-light`. To switch between them with `theme-choose-variant`, load the other first with
   `(load-theme 'callie-light t t)`, which loads it without enabling it. It covers font-lock and
@@ -92,22 +90,16 @@ their bundled copy has Callie, setting the theme is enough, with nothing to copy
   [bubbletint](https://lrstanley.github.io/bubbletint/)'s own themes, none of them Callie;
   `ENHANCE_THEME=dracula_plus` keeps its focus color lavender rather than teal.
 
-### For your own projects
+### Use in your own projects
 
-- `ports/css/callie.css` sets the colors as `--callie-*` CSS variables: light by default, dark when
-  the system prefers it, and either one with `data-theme="light"` or `"dark"` on the root element.
-- `ports/json/callie.json` holds every color, ANSI color and role for both variants, for build
-  scripts and tools that read the palette themselves.
+I (Lara) would love to see the Callie themes used by anyone who likes them! This includes usage in
+other open source projects. My only ask is for credit, either to Lara Kelley, Greylock Labs, or both 🙂
 
-## How it works
+- `ports/css/callie.css` sets the colors using `--callie-*` CSS variables with light/dark mode theme support
+- `ports/json/callie.json` holds every color for use in scripts and tools that need the base palette
 
-`palettes/` holds the theme files, the same ones Callie reads, plus a `[terminal]` section with
-the 16 ANSI colors. Each hue sits at one OKLCH lightness and chroma per variant, so no color shouts
-over the others, with red starting from Callie's danger color and magenta from its pink accent.
-`callie-light.toml` takes whatever it leaves out from `callie.toml`.
+## For developers
 
-`scripts/generate.py` writes every port and preview from the palettes. Edit a palette, run it,
-and commit both; CI fails when a port is out of date.
-
-Commit messages follow the shared conventional style, with a scope always required. Run
-`npm install` and `git config core.hooksPath .githooks` to check them locally.
+- Theme files in `palettes/` (including a `[terminal]` section for ANSI colors
+- `scripts/generate.py` writes ports/previews from each palette
+- Follow conventional commit style and use `npm install` to get our Git hooks

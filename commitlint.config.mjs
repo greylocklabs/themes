@@ -1,11 +1,10 @@
-// Scopes differ between repositories in the suite; the rules below are the apps', except that a
-// scope is required.
 const scopes = [
-  "palettes", // the theme files under palettes/
-  "ports", // the generator and what it writes under ports/
+  "palettes",
+  "ports",
   "ci",
   "deps",
-  "deps-dev", // Dependabot's updates to development dependencies
+  "docs",
+  "deps-dev", // dependabot updates
 ];
 
 /** @type {import('@commitlint/types').UserConfig} */
@@ -14,11 +13,16 @@ export default {
   plugins: [
     {
       rules: {
-        // body-max-line-length, except for Dependabot, whose bodies paste release notes.
+        // exclude dependabot for simplicity
         "body-line-length": ({ body, raw }, _when, max) => {
           if (/^Signed-off-by: dependabot\[bot\]/m.test(raw)) return [true];
-          const long = (body ?? "").split("\n").some((line) => line.length > max);
-          return [!long, `body's lines must not be longer than ${max} characters`];
+          const long = (body ?? "")
+            .split("\n")
+            .some((line) => line.length > max);
+          return [
+            !long,
+            `body's lines must not be longer than ${max} characters`,
+          ];
         },
       },
     },
@@ -28,16 +32,16 @@ export default {
       2,
       "always",
       [
-        "build", // build system, CMake, dependencies
+        "build", // build system, cmake, dependencies
         "chore", // maintenance with no src or test change
-        "ci", // GitHub Actions, COPR, OBS
-        "docs", // README, CONTRIBUTING, code comments only
+        "ci", // github actions
+        "docs", // *.md files, code comment-only changes
         "feat", // new user-facing capability
         "fix", // bug fix
-        "perf", // performance with no behaviour change
-        "refactor", // restructuring with no behaviour change
-        "revert", // reverts a previous commit
-        "style", // formatting only, no code change
+        "perf", // performance with no behavior change otherwise
+        "refactor", // restructuring with no behavior change
+        "revert", // revert a previous commit
+        "style", // formatting only
         "test", // tests only
       ],
     ],
