@@ -209,7 +209,7 @@ def alacritty(t):
 
 def foot(t):
     def bare(colors):
-        colors.lstrip("#")
+        return colors.lstrip("#")
 
     lines = [
         f"# {t.title}: {HEADER.format(file=t.file)}",
@@ -1783,7 +1783,6 @@ hovered = {{ fg = "{accent_text}", bg = "{accent}", bold = true }}
 rules = [
   {{ mime = "**/image/*", fg = "{yellow}" }},
   {{ mime = "**/{{audio,video}}/*", fg = "{magenta}" }},
-  # noqa: E501
   {{ mime = "**/application/{{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}}", fg = "{danger}" }},
   {{ mime = "**/application/{{pdf,doc,rtf}}", fg = "{cyan}" }},
   {{ mime = "vfs/{{absent,stale}}", fg = "{comment}" }},

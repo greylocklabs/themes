@@ -83,7 +83,6 @@ hovered = { fg = "#2e0f20", bg = "#e45f97", bold = true }
 rules = [
   { mime = "**/image/*", fg = "#886518" },
   { mime = "**/{audio,video}/*", fg = "#985270" },
-  # noqa: E501
   { mime = "**/application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "#c93c45" },
   { mime = "**/application/{pdf,doc,rtf}", fg = "#027c7d" },
   { mime = "vfs/{absent,stale}", fg = "#6b5562" },
