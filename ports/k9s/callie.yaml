@@ -1,0 +1,112 @@
+# Callie: Generated from palettes/callie.toml by scripts/generate.py; edit the palette, not this file.
+
+foreground: &foreground "#e0d3df"
+background: &background "default"
+surface: &surface "#33243a"
+border: &border "#3d2c42"
+comment: &comment "#9a8797"
+ink: &ink "#2e0f20"
+pink: &pink "#f08fb8"
+mauve: &mauve "#e5aac1"
+red: &red "#e66e6d"
+green: &green "#9dcca3"
+yellow: &yellow "#d6ba86"
+
+k9s:
+  body:
+    fgColor: *foreground
+    bgColor: *background
+    logoColor: *pink
+  prompt:
+    fgColor: *foreground
+    bgColor: *background
+    suggestColor: *comment
+    border:
+      command: *pink
+      default: *mauve
+  help:
+    fgColor: *foreground
+    bgColor: *background
+    sectionColor: *pink
+    keyColor: *pink
+    numKeyColor: *mauve
+  info:
+    fgColor: *pink
+    sectionColor: *foreground
+    cpuColor: *green
+    memColor: *mauve
+  dialog:
+    fgColor: *foreground
+    bgColor: *background
+    buttonFgColor: *foreground
+    buttonBgColor: *surface
+    buttonFocusFgColor: *ink
+    buttonFocusBgColor: *pink
+    labelFgColor: *yellow
+    fieldFgColor: *foreground
+  frame:
+    border:
+      fgColor: *border
+      focusColor: *pink
+    menu:
+      fgColor: *foreground
+      keyColor: *pink
+      numKeyColor: *pink
+    crumbs:
+      fgColor: *foreground
+      bgColor: *surface
+      activeColor: *pink
+    status:
+      newColor: *mauve
+      modifyColor: *foreground
+      addColor: *green
+      pendingColor: *yellow
+      errorColor: *red
+      highlightColor: *pink
+      killColor: *comment
+      completedColor: *comment
+    title:
+      fgColor: *foreground
+      bgColor: *background
+      highlightColor: *pink
+      counterColor: *mauve
+      filterColor: *green
+  views:
+    charts:
+      bgColor: *background
+      defaultDialColors: [*green, *red]
+      defaultChartColors: [*green, *red]
+      focusFgColor: *ink
+      focusBgColor: *pink
+    table:
+      fgColor: *foreground
+      bgColor: *background
+      cursorFgColor: *ink
+      cursorBgColor: *pink
+      markColor: *yellow
+      header:
+        fgColor: *foreground
+        bgColor: *background
+        sorterColor: *pink
+        selectedSortColumnColor: *pink
+    xray:
+      fgColor: *foreground
+      bgColor: *background
+      cursorColor: *surface
+      graphicColor: *pink
+    yaml:
+      keyColor: *pink
+      colonColor: *comment
+      valueColor: *foreground
+    logs:
+      fgColor: *foreground
+      bgColor: *background
+      indicator:
+        fgColor: *foreground
+        bgColor: *surface
+        toggleOnColor: *green
+        toggleOffColor: *comment
+    picker:
+      mainColor: *foreground
+      focusColor: *pink
+      shortcutColor: *pink

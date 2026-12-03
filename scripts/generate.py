@@ -889,7 +889,406 @@ def tmtheme(t):
     return {f"tmtheme/{t.name}.tmTheme": text}
 
 
-PORTS = [kitty, konsole, ghostty, alacritty, foot, wezterm, tuicr, herdr, claude_code, slack, discord, lazygit, gh_dash, gh_enhance, gogh, tmtheme, emacs, preview]
+def k9s(t):
+    """A k9s skin. The background is the terminal's own, so it matches whatever is around it."""
+    r = roles(t)
+    lines = [f"# {t.title}: {HEADER.format(file=t.file)}", "",
+             f'foreground: &foreground "{r["fg"]}"', 'background: &background "default"',
+             f'surface: &surface "{r["surface_alt"]}"', f'border: &border "{r["border"]}"',
+             f'comment: &comment "{r["comment"]}"', f'ink: &ink "{r["accent_text"]}"',
+             f'pink: &pink "{r["accent"]}"', f'mauve: &mauve "{r["magenta"]}"',
+             f'red: &red "{t.colors["danger"]}"', f'green: &green "{r["green"]}"',
+             f'yellow: &yellow "{r["yellow"]}"', "", K9S_SKIN]
+    return {f"k9s/{t.name}.yaml": "\n".join(lines)}
+
+
+K9S_SKIN = """\
+k9s:
+  body:
+    fgColor: *foreground
+    bgColor: *background
+    logoColor: *pink
+  prompt:
+    fgColor: *foreground
+    bgColor: *background
+    suggestColor: *comment
+    border:
+      command: *pink
+      default: *mauve
+  help:
+    fgColor: *foreground
+    bgColor: *background
+    sectionColor: *pink
+    keyColor: *pink
+    numKeyColor: *mauve
+  info:
+    fgColor: *pink
+    sectionColor: *foreground
+    cpuColor: *green
+    memColor: *mauve
+  dialog:
+    fgColor: *foreground
+    bgColor: *background
+    buttonFgColor: *foreground
+    buttonBgColor: *surface
+    buttonFocusFgColor: *ink
+    buttonFocusBgColor: *pink
+    labelFgColor: *yellow
+    fieldFgColor: *foreground
+  frame:
+    border:
+      fgColor: *border
+      focusColor: *pink
+    menu:
+      fgColor: *foreground
+      keyColor: *pink
+      numKeyColor: *pink
+    crumbs:
+      fgColor: *foreground
+      bgColor: *surface
+      activeColor: *pink
+    status:
+      newColor: *mauve
+      modifyColor: *foreground
+      addColor: *green
+      pendingColor: *yellow
+      errorColor: *red
+      highlightColor: *pink
+      killColor: *comment
+      completedColor: *comment
+    title:
+      fgColor: *foreground
+      bgColor: *background
+      highlightColor: *pink
+      counterColor: *mauve
+      filterColor: *green
+  views:
+    charts:
+      bgColor: *background
+      defaultDialColors: [*green, *red]
+      defaultChartColors: [*green, *red]
+      focusFgColor: *ink
+      focusBgColor: *pink
+    table:
+      fgColor: *foreground
+      bgColor: *background
+      cursorFgColor: *ink
+      cursorBgColor: *pink
+      markColor: *yellow
+      header:
+        fgColor: *foreground
+        bgColor: *background
+        sorterColor: *pink
+        selectedSortColumnColor: *pink
+    xray:
+      fgColor: *foreground
+      bgColor: *background
+      cursorColor: *surface
+      graphicColor: *pink
+    yaml:
+      keyColor: *pink
+      colonColor: *comment
+      valueColor: *foreground
+    logs:
+      fgColor: *foreground
+      bgColor: *background
+      indicator:
+        fgColor: *foreground
+        bgColor: *surface
+        toggleOnColor: *green
+        toggleOffColor: *comment
+    picker:
+      mainColor: *foreground
+      focusColor: *pink
+      shortcutColor: *pink
+"""
+
+
+def cliamp(t):
+    """A cliamp theme: fg is its dimmer text and bright_fg the main one."""
+    r = roles(t)
+    keys = {"bg": r["bg"], "accent": r["accent"], "bright_fg": r["fg"], "fg": r["comment"],
+            "green": r["green"], "yellow": r["yellow"], "red": r["red"]}
+    lines = [f"# {t.title}: {HEADER.format(file=t.file)}"]
+    lines += [f'{k} = "{v}"' for k, v in keys.items()]
+    return {f"cliamp/{t.name}.toml": "\n".join(lines) + "\n"}
+
+
+FISH = {
+    "fish_color_normal": "fg", "fish_color_command": "blue", "fish_color_keyword": "magenta",
+    "fish_color_param": "fg", "fish_color_option": "cyan", "fish_color_quote": "green",
+    "fish_color_redirection": "cyan", "fish_color_end": "accent", "fish_color_operator": "magenta",
+    "fish_color_escape": "magenta", "fish_color_comment": "comment --italics",
+    "fish_color_error": "danger", "fish_color_gray": "comment",
+    "fish_color_autosuggestion": "comment", "fish_color_valid_path": "--underline",
+    "fish_color_selection": "--background=selection",
+    "fish_color_search_match": "--background=selection", "fish_color_cancel": "danger",
+    "fish_color_cwd": "yellow", "fish_color_user": "red", "fish_color_host": "accent",
+    "fish_color_host_remote": "yellow", "fish_color_status": "danger",
+    "fish_pager_color_prefix": "accent --bold", "fish_pager_color_completion": "fg",
+    "fish_pager_color_description": "comment", "fish_pager_color_progress": "comment",
+    "fish_pager_color_selected_background": "--background=selection",
+}
+
+
+def fish(dark, light):
+    """A fish theme with both variants; fish picks one from the terminal's background."""
+    import re
+    lines = ["# name: 'Callie'", "# url: 'https://github.com/greylocklabs/themes'",
+             f"# {HEADER.format(file='callie.toml and callie-light.toml')}"]
+    for t in (light, dark):
+        r = {**roles(t), "danger": t.colors["danger"]}
+        lines += ["", f"[{t.variant}]", f"# preferred_background: {t.bg[1:]}"]
+        for key, value in FISH.items():
+            value = re.sub(r"[a-z_]+", lambda m: r[m[0]][1:] if m[0] in r else m[0], value)
+            lines.append(f"{key} {value}")
+    return {"fish/callie.theme": "\n".join(lines) + "\n"}
+
+
+YAZI = """\
+[mgr]
+cwd = {{ fg = "{accent}", bold = true }}
+find_keyword = {{ fg = "{yellow}", bold = true, italic = true, underline = true }}
+find_position = {{ fg = "{accent}", bg = "reset", bold = true, italic = true }}
+marker_copied = {{ fg = "{green}", bg = "{green}" }}
+marker_cut = {{ fg = "{danger}", bg = "{danger}" }}
+marker_marked = {{ fg = "{cyan}", bg = "{cyan}" }}
+marker_selected = {{ fg = "{yellow}", bg = "{yellow}" }}
+count_copied = {{ fg = "{bg}", bg = "{green}" }}
+count_cut = {{ fg = "{bg}", bg = "{danger}" }}
+count_selected = {{ fg = "{bg}", bg = "{yellow}" }}
+border_style = {{ fg = "{border}" }}
+
+[tabs]
+active = {{ fg = "{accent_text}", bg = "{accent}", bold = true }}
+inactive = {{ fg = "{fg}", bg = "{surface}" }}
+
+[mode]
+normal_main = {{ fg = "{accent_text}", bg = "{accent}", bold = true }}
+normal_alt = {{ fg = "{fg}", bg = "{surface}" }}
+select_main = {{ fg = "{bg}", bg = "{yellow}", bold = true }}
+select_alt = {{ fg = "{fg}", bg = "{surface}" }}
+unset_main = {{ fg = "{bg}", bg = "{danger}", bold = true }}
+unset_alt = {{ fg = "{fg}", bg = "{surface}" }}
+
+[indicator]
+parent = {{ fg = "{fg}", bg = "{surface_alt}" }}
+current = {{ fg = "{accent_text}", bg = "{accent}" }}
+
+[status]
+perm_sep = {{ fg = "{comment}" }}
+perm_type = {{ fg = "{blue}" }}
+perm_read = {{ fg = "{yellow}" }}
+perm_write = {{ fg = "{danger}" }}
+perm_exec = {{ fg = "{green}" }}
+progress_normal = {{ fg = "{accent}", bg = "{surface}" }}
+progress_error = {{ fg = "{danger}", bg = "{surface}" }}
+
+[which]
+border = {{ fg = "{accent}" }}
+cand = {{ fg = "{cyan}" }}
+rest = {{ fg = "{comment}" }}
+desc = {{ fg = "{magenta}" }}
+separator_style = {{ fg = "{comment}" }}
+
+[confirm]
+border = {{ fg = "{accent}" }}
+title = {{ fg = "{accent}" }}
+
+[spot]
+border = {{ fg = "{accent}" }}
+title = {{ fg = "{accent}" }}
+tbl_col = {{ fg = "{accent}" }}
+tbl_cell = {{ fg = "{accent_text}", bg = "{accent}" }}
+
+[notify]
+title_info = {{ fg = "{green}" }}
+title_warn = {{ fg = "{yellow}" }}
+title_error = {{ fg = "{danger}" }}
+
+[pick]
+border = {{ fg = "{accent}" }}
+active = {{ fg = "{accent}", bold = true }}
+
+[input]
+border = {{ fg = "{accent}" }}
+
+[cmp]
+border = {{ fg = "{accent}" }}
+
+[tasks]
+border = {{ fg = "{accent}" }}
+hovered = {{ fg = "{accent}", bold = true }}
+
+[help]
+border = {{ fg = "{accent}" }}
+chord = {{ fg = "{cyan}" }}
+hovered = {{ fg = "{accent_text}", bg = "{accent}", bold = true }}
+
+[filetype]
+rules = [
+  {{ mime = "**/image/*", fg = "{yellow}" }},
+  {{ mime = "**/{{audio,video}}/*", fg = "{magenta}" }},
+  {{ mime = "**/application/{{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}}", fg = "{danger}" }},
+  {{ mime = "**/application/{{pdf,doc,rtf}}", fg = "{cyan}" }},
+  {{ mime = "vfs/{{absent,stale}}", fg = "{comment}" }},
+  {{ url = "*", is = "orphan", bg = "{danger}" }},
+  {{ url = "*", is = "exec", fg = "{green}" }},
+  {{ url = "*", is = "dummy", bg = "{danger}" }},
+  {{ url = "*/", is = "dummy", bg = "{danger}" }},
+  {{ url = "*/", fg = "{blue}" }},
+]
+"""
+
+
+def yazi(t):
+    """A yazi flavor: its theme, and the TextMate theme yazi previews code with."""
+    r = {**roles(t), "danger": t.colors["danger"]}
+    flavor = f"# {t.title}: {HEADER.format(file=t.file)}\n\n" + YAZI.format(**r)
+    return {f"yazi/{t.name}.yazi/flavor.toml": flavor,
+            f"yazi/{t.name}.yazi/tmtheme.xml": tmtheme(t)[f"tmtheme/{t.name}.tmTheme"]}
+
+
+ROFI = """\
+* {{
+    bg: {bg};
+    panel: {surface};
+    border-color: {border};
+    fg: {fg};
+    muted: {comment};
+    accent: {accent};
+    on-accent: {accent_text};
+    urgent: {danger};
+    on-urgent: {bg};
+
+    background-color: transparent;
+    text-color: @fg;
+}}
+
+window {{
+    width: 640px;
+    background-color: @bg;
+    border: 2px;
+    border-color: @accent;
+    border-radius: 8px;
+}}
+
+mainbox {{
+    padding: 12px;
+    spacing: 10px;
+}}
+
+inputbar {{
+    padding: 8px 12px;
+    spacing: 8px;
+    background-color: @panel;
+    border-radius: 6px;
+    children: [prompt, entry];
+}}
+
+prompt {{
+    text-color: @accent;
+}}
+
+entry {{
+    placeholder: "search";
+    placeholder-color: @muted;
+}}
+
+message {{
+    padding: 8px 12px;
+    background-color: @panel;
+    border-radius: 6px;
+}}
+
+listview {{
+    lines: 10;
+    scrollbar: false;
+    spacing: 2px;
+}}
+
+element {{
+    padding: 6px 10px;
+    spacing: 10px;
+    border-radius: 6px;
+}}
+
+element-icon {{
+    size: 1.2em;
+}}
+
+element-text {{
+    text-color: inherit;
+}}
+
+element normal.normal,
+element alternate.normal {{
+    text-color: @fg;
+}}
+
+element normal.urgent,
+element alternate.urgent {{
+    text-color: @urgent;
+}}
+
+element normal.active,
+element alternate.active {{
+    text-color: @accent;
+}}
+
+element selected.normal,
+element selected.active {{
+    background-color: @accent;
+    text-color: @on-accent;
+}}
+
+element selected.urgent {{
+    background-color: @urgent;
+    text-color: @on-urgent;
+}}
+"""
+
+
+def rofi(t):
+    r = {**roles(t), "danger": t.colors["danger"]}
+    return {f"rofi/{t.name}.rasi": f"/* {t.title}: {HEADER.format(file=t.file)} */\n\n"
+            + ROFI.format(**r)}
+
+
+def zathura(t):
+    """Colors for zathurarc, which it reads with include."""
+    r = {**roles(t), "danger": t.colors["danger"]}
+    keys = {
+        "default-bg": "bg", "default-fg": "fg", "statusbar-bg": "surface", "statusbar-fg": "fg",
+        "inputbar-bg": "surface", "inputbar-fg": "accent", "notification-bg": "surface",
+        "notification-fg": "fg", "notification-error-bg": "surface",
+        "notification-error-fg": "danger", "notification-warning-bg": "surface",
+        "notification-warning-fg": "yellow", "completion-bg": "surface", "completion-fg": "fg",
+        "completion-group-bg": "bg", "completion-group-fg": "comment",
+        "completion-highlight-bg": "accent", "completion-highlight-fg": "accent_text",
+        "index-bg": "bg", "index-fg": "fg", "index-active-bg": "accent",
+        "index-active-fg": "accent_text", "recolor-lightcolor": "bg", "recolor-darkcolor": "fg",
+    }
+    lines = [f"# {t.title}: {HEADER.format(file=t.file)}"]
+    lines += [f'set {k} "{r[v]}"' for k, v in keys.items()]
+    lines += [f'set highlight-color "rgba({rgb(r["yellow"])},0.4)"',
+              f'set highlight-active-color "rgba({rgb(r["accent"])},0.5)"']
+    return {f"zathura/{t.name}": "\n".join(lines) + "\n"}
+
+
+def mako(t):
+    """Colors for mako's config: the global options, then its urgency sections."""
+    r = {**roles(t), "danger": t.colors["danger"]}
+    lines = [f"# {t.title}: {HEADER.format(file=t.file)}",
+             f"background-color={r['surface']}", f"text-color={r['fg']}",
+             f"border-color={r['accent']}", f"progress-color=over {r['surface_alt']}", "",
+             "[urgency=low]", f"border-color={r['border']}", "",
+             "[urgency=critical]", f"border-color={r['danger']}"]
+    return {f"mako/{t.name}": "\n".join(lines) + "\n"}
+
+
+PORTS = [kitty, konsole, ghostty, alacritty, foot, wezterm, tuicr, herdr, claude_code, slack, discord, lazygit, gh_dash, gh_enhance, gogh, tmtheme,
+         emacs, k9s, cliamp, yazi, rofi, zathura, mako, preview]
 
 
 def main():
@@ -905,7 +1304,7 @@ def main():
         for port in PORTS:
             files.update(port(theme))
     # The editor ports hold both variants in one file.
-    for port in (opencode, neovim, css, palette_json, youtube):
+    for port in (opencode, neovim, css, palette_json, youtube, fish):
         files.update(port(Theme("callie"), Theme("callie-light")))
 
     stale = []

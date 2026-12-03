@@ -1,0 +1,11 @@
+# Callie: Generated from palettes/callie.toml by scripts/generate.py; edit the palette, not this file.
+background-color=#261a2a
+text-color=#e0d3df
+border-color=#f08fb8
+progress-color=over #33243a
+
+[urgency=low]
+border-color=#3d2c42
+
+[urgency=critical]
+border-color=#e66e6d

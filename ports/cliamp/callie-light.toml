@@ -1,0 +1,8 @@
+# Callie Light: Generated from palettes/callie-light.toml by scripts/generate.py; edit the palette, not this file.
+bg = "#fbf5f8"
+accent = "#e45f97"
+bright_fg = "#55414e"
+fg = "#6b5562"
+green = "#3f7b4a"
+yellow = "#886518"
+red = "#9e5251"

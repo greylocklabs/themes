@@ -1,0 +1,94 @@
+# Callie Light: Generated from palettes/callie-light.toml by scripts/generate.py; edit the palette, not this file.
+
+[mgr]
+cwd = { fg = "#e45f97", bold = true }
+find_keyword = { fg = "#886518", bold = true, italic = true, underline = true }
+find_position = { fg = "#e45f97", bg = "reset", bold = true, italic = true }
+marker_copied = { fg = "#3f7b4a", bg = "#3f7b4a" }
+marker_cut = { fg = "#c93c45", bg = "#c93c45" }
+marker_marked = { fg = "#027c7d", bg = "#027c7d" }
+marker_selected = { fg = "#886518", bg = "#886518" }
+count_copied = { fg = "#fbf5f8", bg = "#3f7b4a" }
+count_cut = { fg = "#fbf5f8", bg = "#c93c45" }
+count_selected = { fg = "#fbf5f8", bg = "#886518" }
+border_style = { fg = "#e0ccd7" }
+
+[tabs]
+active = { fg = "#2e0f20", bg = "#e45f97", bold = true }
+inactive = { fg = "#55414e", bg = "#fffafc" }
+
+[mode]
+normal_main = { fg = "#2e0f20", bg = "#e45f97", bold = true }
+normal_alt = { fg = "#55414e", bg = "#fffafc" }
+select_main = { fg = "#fbf5f8", bg = "#886518", bold = true }
+select_alt = { fg = "#55414e", bg = "#fffafc" }
+unset_main = { fg = "#fbf5f8", bg = "#c93c45", bold = true }
+unset_alt = { fg = "#55414e", bg = "#fffafc" }
+
+[indicator]
+parent = { fg = "#55414e", bg = "#f3e7ee" }
+current = { fg = "#2e0f20", bg = "#e45f97" }
+
+[status]
+perm_sep = { fg = "#6b5562" }
+perm_type = { fg = "#4b6ba6" }
+perm_read = { fg = "#886518" }
+perm_write = { fg = "#c93c45" }
+perm_exec = { fg = "#3f7b4a" }
+progress_normal = { fg = "#e45f97", bg = "#fffafc" }
+progress_error = { fg = "#c93c45", bg = "#fffafc" }
+
+[which]
+border = { fg = "#e45f97" }
+cand = { fg = "#027c7d" }
+rest = { fg = "#6b5562" }
+desc = { fg = "#985270" }
+separator_style = { fg = "#6b5562" }
+
+[confirm]
+border = { fg = "#e45f97" }
+title = { fg = "#e45f97" }
+
+[spot]
+border = { fg = "#e45f97" }
+title = { fg = "#e45f97" }
+tbl_col = { fg = "#e45f97" }
+tbl_cell = { fg = "#2e0f20", bg = "#e45f97" }
+
+[notify]
+title_info = { fg = "#3f7b4a" }
+title_warn = { fg = "#886518" }
+title_error = { fg = "#c93c45" }
+
+[pick]
+border = { fg = "#e45f97" }
+active = { fg = "#e45f97", bold = true }
+
+[input]
+border = { fg = "#e45f97" }
+
+[cmp]
+border = { fg = "#e45f97" }
+
+[tasks]
+border = { fg = "#e45f97" }
+hovered = { fg = "#e45f97", bold = true }
+
+[help]
+border = { fg = "#e45f97" }
+chord = { fg = "#027c7d" }
+hovered = { fg = "#2e0f20", bg = "#e45f97", bold = true }
+
+[filetype]
+rules = [
+  { mime = "**/image/*", fg = "#886518" },
+  { mime = "**/{audio,video}/*", fg = "#985270" },
+  { mime = "**/application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "#c93c45" },
+  { mime = "**/application/{pdf,doc,rtf}", fg = "#027c7d" },
+  { mime = "vfs/{absent,stale}", fg = "#6b5562" },
+  { url = "*", is = "orphan", bg = "#c93c45" },
+  { url = "*", is = "exec", fg = "#3f7b4a" },
+  { url = "*", is = "dummy", bg = "#c93c45" },
+  { url = "*/", is = "dummy", bg = "#c93c45" },
+  { url = "*/", fg = "#4b6ba6" },
+]
