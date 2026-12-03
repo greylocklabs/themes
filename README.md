@@ -11,8 +11,9 @@
 ## Install
 
 Ports of the Callie themes for every app are in the `ports/` directory. We're also
-featured in the [iTerm2-Color-Schemes](<>) repo! This allows for automatic support in
-a variety of apps that reference the themes in that project.
+featured in the [iTerm2-Color-Schemes](https://github.com/mbadolato/iTerm2-Color-Schemes)
+repo! This allows for automatic support in a variety of apps (Ghostty, WezTerm, etc)
+that reference the themes in that project.
 
 ### Use in apps, editors, and other tools
 
@@ -35,10 +36,9 @@ a variety of apps that reference the themes in that project.
   `callie` follows `background`, so `:set background=light` switches to Callie Light; `callie-light`
   sets it for you. It covers Treesitter, LSP and diagnostics, gitsigns, Telescope, bufferline,
   which-key, indent-blankline, neo-tree, nvim-tree, blink.cmp and nvim-cmp.
-- **Emacs 29+:** install `ports/emacs/` as a package, for example with straight.el, naming the
+- **Emacs 29+:** install `ports/emacs/` as a package, for example with `straight.el`, naming the
   clone so it does not collide with doom-themes' `themes`:
-  `(straight-use-package '(callie-theme :host github :repo "greylocklabs/themes"
-:local-repo "greylocklabs-themes" :files ("ports/emacs/*.el")))`,
+  `(straight-use-package '(callie-theme :host github :repo "greylocklabs/themes" :local-repo "greylocklabs-themes" :files ("ports/emacs/*.el")))`,
   or copy `ports/emacs/*.el` to `custom-theme-directory`. Then `(load-theme 'callie t)`, or
   `callie-light`. To switch between them with `theme-choose-variant`, load the other first with
   `(load-theme 'callie-light t t)`, which loads it without enabling it. It covers font-lock and
@@ -100,6 +100,7 @@ other open source projects. My only ask is for credit, either to Lara Kelley, Gr
 
 ## For developers
 
-- Theme files in `palettes/` (including a `[terminal]` section for ANSI colors
+- Theme files in `palettes/` (including a `[terminal]` section for ANSI colors)
 - `scripts/generate.py` writes ports/previews from each palette
 - Follow conventional commit style and use `npm install` to get our Git hooks
+  - Also, set your hooks path: `git config core.hooksPath .githooks`
