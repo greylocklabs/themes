@@ -36,9 +36,8 @@ that reference the themes in that project.
   `callie` follows `background`, so `:set background=light` switches to Callie Light; `callie-light`
   sets it for you. It covers Treesitter, LSP and diagnostics, gitsigns, Telescope, bufferline,
   which-key, indent-blankline, neo-tree, nvim-tree, blink.cmp and nvim-cmp.
-- **Emacs 29+:** install `ports/emacs/` as a package, for example with `straight.el`, naming the
-  clone so it does not collide with doom-themes' `themes`:
-  `(straight-use-package '(callie-theme :host github :repo "greylocklabs/themes" :local-repo "greylocklabs-themes" :files ("ports/emacs/*.el")))`,
+- **Emacs 29+:** install `ports/emacs/` as a package, for example with [`straight.el`](`straight.el`.md), naming the
+  clone so it does not collide with doom-themes' `themes` (see `straight.el` example [below](#emacs-straight))
   or copy `ports/emacs/*.el` to `custom-theme-directory`. Then `(load-theme 'callie t)`, or
   `callie-light`. To switch between them with `theme-choose-variant`, load the other first with
   `(load-theme 'callie-light t t)`, which loads it without enabling it. It covers font-lock and
@@ -89,6 +88,15 @@ that reference the themes in that project.
   needs every color set, so keep the whole `theme` section. Its companion gh-enhance only takes
   [bubbletint](https://lrstanley.github.io/bubbletint/)'s own themes, none of them Callie;
   `ENHANCE_THEME=dracula_plus` keeps its focus color lavender rather than teal.
+
+#### Emacs straight
+
+In `straight.el`:
+
+```elisp
+(straight-use-package '(callie-theme :host github :repo "greylocklabs/themes"
+    :local-repo "greylocklabs-themes" :files ("ports/emacs/*.el")))
+```
 
 ### Use in your own projects
 
