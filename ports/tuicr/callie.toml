@@ -1,4 +1,4 @@
-# Callie: Generated from palettes/callie.toml by scripts/generate.py; edit the palette, not this file.
+# Callie: DO NOT EDIT: generated from palettes/callie.toml by scripts/generate.py
 panel_bg = "#1c1220"
 bg_highlight = "#33243a"
 fg_primary = "#e0d3df"

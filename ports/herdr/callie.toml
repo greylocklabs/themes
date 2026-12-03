@@ -1,5 +1,5 @@
-# Callie: Generated from palettes/callie.toml by scripts/generate.py; edit the palette, not this file.
-# Replace the [theme] section of ~/.config/herdr/config.toml with this.
+# Callie: DO NOT EDIT: generated from palettes/callie.toml by scripts/generate.py
+# replace the [theme] section of ~/.config/herdr/config.toml with this
 [theme]
 name = "terminal"
 

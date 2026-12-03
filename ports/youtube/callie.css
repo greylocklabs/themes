@@ -1,4 +1,4 @@
-/* Generated from palettes/callie.toml and callie-light.toml by scripts/generate.py; edit the palette, not this file. */
+/* DO NOT EDIT: generated from palettes/callie.toml and callie-light.toml by scripts/generate.py */
 /* Callie in YouTube's dark appearance, Callie Light in its light one. */
 html[dark], html[dark] [dark] {
   --yt-spec-base-background: #1c1220;
