@@ -96,6 +96,7 @@ I (Lara) would love to see the Callie themes used by anyone who likes them! This
 other open source projects. My only ask is for credit, either to Lara Kelley, Greylock Labs, or both 🙂
 
 - `ports/css/callie.css` sets the colors using `--callie-*` CSS variables with light/dark mode theme support
+  - Use either one with `data-theme="light"` or `"dark"` on the root element
 - `ports/json/callie.json` holds every color for use in scripts and tools that need the base palette
 
 ## For developers
