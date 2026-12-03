@@ -1,7 +1,7 @@
 {
   "name": "greylocklabs-themes",
   "private": true,
-  "description": "Tooling for the Greylock Labs themes",
+  "description": "source palettes and generation scripts for our themes",
   "scripts": {
     "commitlint": "commitlint --edit",
     "lint:md": "markdownlint-cli2"

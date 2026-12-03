@@ -1,5 +1,4 @@
-# Callie, the default theme. Every other theme inherits whatever it leaves out
-# from this file, so it sets every key.
+# callie theme
 
 [theme]
 name = "Callie"
@@ -20,8 +19,6 @@ danger = "#e66e6d"
 edge = "#140c17"
 accent-edge = "#a64b7a"
 
-# Calendar colors keep their hue and become pastel stickers: a fill, dark ink on
-# it and a deeper edge under it. Lightness and chroma are OKLCH.
 [calendar]
 harmonize = true
 lightness = 0.86
@@ -44,29 +41,23 @@ opacity = 0.5
 blur = 36
 offset = 14
 
-# Nunito and Fraunces ship with Callie. Empty means the system font.
+# empty for system font (the named ones are shipped in the apps)
 [type]
 family = "Nunito"
 display-family = "Fraunces"
 mono-family = ""
-# Weights for strong text such as event titles, bold such as buttons, and heavy
-# such as today and what is selected.
 weight-strong = 600
 weight-bold = 700
 weight-heavy = 800
 
-# Durations in milliseconds. Bounce is the overshoot when something arrives;
-# 0 turns it off.
+# durations in ms (0 = off)
 [motion]
 duration-fast = 140
 duration = 200
 duration-slow = 280
 bounce = 1.2
 
-# The 16 ANSI colors and the text color for terminals and editors, softer than
-# the app: each hue sits at OKLCH lightness 0.80 and chroma 0.075 (bright 0.87
-# and 0.06), and text is a step below the app's, so long reading does not glare.
-# Red starts from danger and magenta from accent.
+# ansi colors
 [terminal]
 foreground = "#e0d3df"
 black = "#33243a"

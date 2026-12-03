@@ -15,6 +15,9 @@ jobs:
   markdownlint:
     uses: greylocklabs/.github/.github/workflows/markdownlint.yml@v1
 
+  flake8:
+    uses: greylocklabs/.github/.github/workflows/flake8.yml@v1
+
   ports:
     runs-on: ubuntu-latest
     steps:
