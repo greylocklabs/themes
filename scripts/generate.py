@@ -208,7 +208,9 @@ def alacritty(t):
 
 
 def foot(t):
-    bare = lambda c: c.lstrip("#")  # noqa: E731
+    def bare(colors):
+        colors.lstrip("#")
+
     lines = [
         f"# {t.title}: {HEADER.format(file=t.file)}",
         "",
@@ -225,9 +227,9 @@ def foot(t):
 
 
 def wezterm(t):
-    quoted = (
-        lambda colors: "[" + ", ".join(f'"{c}"' for c in colors) + "]"
-    )  # noqa: E731
+    def quoted(colors):
+        return "[" + ", ".join(f'"{c}"' for c in colors) + "]"
+
     lines = [
         f"# {HEADER.format(file=t.file)}",
         "",

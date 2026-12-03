@@ -17,6 +17,8 @@ jobs:
 
   flake8:
     uses: greylocklabs/.github/.github/workflows/flake8.yml@v1
+    with:
+      files: scripts/generate.py
 
   ports:
     runs-on: ubuntu-latest
