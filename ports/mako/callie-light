@@ -1,0 +1,11 @@
+# Callie Light: Generated from palettes/callie-light.toml by scripts/generate.py; edit the palette, not this file.
+background-color=#fffafc
+text-color=#55414e
+border-color=#e45f97
+progress-color=over #f3e7ee
+
+[urgency=low]
+border-color=#e0ccd7
+
+[urgency=critical]
+border-color=#c93c45

@@ -57,6 +57,22 @@ their bundled copy has Callie, setting the theme is enough, with nothing to copy
   `/theme`. Claude's code and dialog borders use the warm yellow rather than the default blue.
 - **lazygit:** merge `ports/lazygit/callie.yml` into `~/.config/lazygit/config.yml`, for a soft
   selected row and a pink border in place of the terminal's blue.
+- **k9s:** copy `ports/k9s/*.yaml` to `~/.config/k9s/skins/`, and set `skin: callie` under `k9s.ui`
+  in `~/.config/k9s/config.yaml`, or `callie-light`. It keeps the terminal's background.
+- **yazi:** copy `ports/yazi/*.yazi` to `~/.config/yazi/flavors/`, and add
+  `[flavor]`, `dark = "callie"` and `light = "callie-light"` to `~/.config/yazi/theme.toml`. Code
+  previews use Callie's TextMate theme, which each flavor brings along.
+- **fish 4.3+:** copy `ports/fish/callie.theme` to `~/.config/fish/themes/`, and add
+  `fish_config theme choose callie` to `config.fish`. It holds both variants, and fish picks the one
+  that matches the terminal's background.
+- **cliamp:** copy `ports/cliamp/*.toml` to `~/.config/cliamp/themes/`, and run
+  `cliamp theme callie`, or pick it with `--start-theme callie`.
+- **rofi:** copy `ports/rofi/*.rasi` to `~/.local/share/rofi/themes/`, and pick Callie with
+  `rofi-theme-selector`, or add `@theme "callie"` to `config.rasi`.
+- **zathura:** copy `ports/zathura/callie` to `~/.config/zathura/`, and add `include callie` to
+  `zathurarc`. Ctrl+R recolors pages in Callie for night reading.
+- **mako:** merge `ports/mako/callie` into `~/.config/mako/config`: the colors before the first
+  section, and the urgency sections with the others.
 - **Slack:** paste the line in `ports/slack/callie.txt` into a message to yourself, then click the
   theme button Slack shows, or paste it under Preferences, Themes.
 - **Discord:** with Vencord or BetterDiscord, both client mods Discord does not support, add
