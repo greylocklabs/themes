@@ -1,19 +1,19 @@
 ;;; callie-light-theme.el --- Callie Light theme -*- lexical-binding: t; -*-
 
-;; Generated from palettes/callie-light.toml by scripts/generate.py; edit the palette, not this file.
+;; DO NOT EDIT: generated from palettes/callie-light.toml by scripts/generate.py
 
 ;; URL: https://github.com/greylocklabs/themes
 ;; Package-Requires: ((emacs "29.1"))
 
 ;;; Commentary:
 
-;; Callie Light for Emacs.  Callie and Callie Light share the callie theme
-;; family, so `theme-choose-variant' switches between them.
+;; Callie Light for emacs
+;; use `theme-choose-variant' to switch between callie and callie-light
 
 ;;; Code:
 
 (deftheme callie-light
-  "Callie's pinks on a warm, light background."
+  "callie's pinks on a light background"
   :background-mode 'light
   :kind 'color-scheme
   :family 'callie)

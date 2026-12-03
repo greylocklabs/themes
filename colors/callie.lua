@@ -1,6 +1,5 @@
--- Generated from palettes/callie.toml and callie-light.toml by scripts/generate.py; edit the palette, not this file.
--- Callie for Neovim: dark or light, following 'background'. Callie Light is
--- also :colorscheme callie-light.
+-- DO NOT EDIT: generated from palettes/callie.toml and callie-light.toml by scripts/generate.py
+-- callie colors for neovim: dark or light, following 'background'
 local themes = {
   dark = {
     ansi = { "#33243a", "#eaaba8", "#9dcca3", "#d6ba86", "#a4beef", "#e5aac1", "#82cdcd", "#c9b7c6", "#9a8797", "#fac5c2", "#bae0be", "#e8d1a8", "#bfd5fd", "#f5c5d7", "#a6e1e1", "#f6eef5" },

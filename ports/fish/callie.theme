@@ -1,6 +1,6 @@
 # name: 'Callie'
 # url: 'https://github.com/greylocklabs/themes'
-# Generated from palettes/callie.toml and callie-light.toml by scripts/generate.py; edit the palette, not this file.
+# DO NOT EDIT: generated from palettes/callie.toml and callie-light.toml by scripts/generate.py
 
 [light]
 # preferred_background: fbf5f8

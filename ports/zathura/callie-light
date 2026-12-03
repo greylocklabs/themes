@@ -1,4 +1,4 @@
-# Callie Light: Generated from palettes/callie-light.toml by scripts/generate.py; edit the palette, not this file.
+# Callie Light: DO NOT EDIT: generated from palettes/callie-light.toml by scripts/generate.py
 set default-bg "#fbf5f8"
 set default-fg "#55414e"
 set statusbar-bg "#fffafc"

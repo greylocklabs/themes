@@ -1,11 +1,11 @@
 /**
  * @name Callie
- * @description Callie, from greylocklabs/themes, on the midnight theme.
+ * @description Callie, from greylocklabs/themes
  * @author Greylock Labs
- * @website https://greylocklabs.org/brand/
+ * @website https://greylocklabs.org/brand
  * @source https://github.com/greylocklabs/themes
 */
-/* Generated from palettes/callie.toml by scripts/generate.py; edit the palette, not this file. */
+/* DO NOT EDIT: generated from palettes/callie.toml by scripts/generate.py */
 @import url('https://refact0r.github.io/midnight-discord/build/midnight.css');
 
 :root {
